@@ -1,0 +1,23 @@
+const express = require("express")
+const app = express()
+const connection = require("./config/db.js")
+const ContactRouter = require("./routes/Contact.routes.js")
+const cors = require("cors")
+require("dotenv").config()
+
+app.use(express.json())
+app.use(cors())
+app.use("/api",ContactRouter)
+
+const PORT = process.env.PORT || 5000
+
+app.listen(PORT,async()=>{
+    try {
+      await connection
+      console.log("Server is connected with DB")
+    } catch (error) {
+      console.log("Server is not connected with DB")
+      console.log(error.message)
+    }
+    console.log(`Server is listening on Port : ${PORT} and URL http://localhost:${PORT}`)
+})
