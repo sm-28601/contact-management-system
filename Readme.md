@@ -1,6 +1,6 @@
-# Contact Management System (CMS)
+# Contact Management System - Backend API
 
-A full-stack Contact Management System built with MERN stack (MongoDB, Express.js, React, Node.js).
+A RESTful API for Contact Management System built with Node.js, Express.js, and MongoDB.
 
 ## Features
 
@@ -9,48 +9,34 @@ A full-stack Contact Management System built with MERN stack (MongoDB, Express.j
 - ✅ Unique email and phone number validation
 - ✅ Date formatting for contact creation
 - ✅ RESTful API architecture
-- ✅ Material-UI frontend design
-- ✅ Responsive design
+- ✅ CORS enabled for cross-origin requests
 
 ## Tech Stack
 
-### Backend
 - Node.js
 - Express.js
 - MongoDB with Mongoose
-- CORS enabled
+- CORS
 - dotenv for environment variables
-
-### Frontend
-- React 18
-- Vite
-- Material-UI (MUI)
-- React Router DOM
-- SweetAlert2
+- Nodemon for development
 
 ## Project Structure
 
 ```
-cms/
+contact-management-system/
 ├── Backend/
 │   ├── config/
-│   │   └── db.js              # Database configuration
+│   │   └── db.js                    # Database configuration
 │   ├── controllers/
 │   │   └── Contact.controllers.js  # Contact business logic
 │   ├── Models/
-│   │   └── Contact.model.js   # Contact schema
+│   │   └── Contact.model.js        # Contact schema
 │   ├── routes/
-│   │   └── Contact.routes.js  # API routes
-│   ├── .env                    # Environment variables
+│   │   └── Contact.routes.js       # API routes
+│   ├── .env.example                 # Environment variables template
 │   ├── .gitignore
 │   ├── package.json
-│   └── server.js              # Server entry point
-├── Client/
-│   └── Frontend/
-│       ├── src/
-│       ├── public/
-│       ├── package.json
-│       └── vite.config.js
+│   └── server.js                    # Server entry point
 └── README.md
 ```
 
@@ -61,7 +47,7 @@ cms/
 - MongoDB installed and running
 - npm or yarn package manager
 
-### Backend Setup
+### Setup Instructions
 
 1. Navigate to Backend directory:
 ```bash
@@ -85,25 +71,6 @@ npm start
 ```
 
 The server will run on `http://localhost:5000`
-
-### Frontend Setup
-
-1. Navigate to Frontend directory:
-```bash
-cd Client/Frontend
-```
-
-2. Install dependencies:
-```bash
-npm install
-```
-
-3. Start the development server:
-```bash
-npm run dev
-```
-
-The frontend will run on `http://localhost:5173` (default Vite port)
 
 ## API Endpoints
 
@@ -140,39 +107,21 @@ The frontend will run on `http://localhost:5173` (default Vite port)
 
 ## Dependencies
 
-### Backend Dependencies
 - `express` - Web framework
 - `mongoose` - MongoDB ODM
 - `cors` - Cross-Origin Resource Sharing
 - `dotenv` - Environment variables
 - `nodemon` - Development auto-restart
 
-### Frontend Dependencies
-- `react` & `react-dom` - UI library
-- `@mui/material` - Material-UI components
-- `react-router-dom` - Routing
-- `sweetalert2` - Beautiful alerts
-- `vite` - Build tool
-
 ## Development
 
-### Run Backend in Development Mode
+### Run in Development Mode
 ```bash
 cd Backend
 npm start
 ```
 
-### Run Frontend in Development Mode
-```bash
-cd Client/Frontend
-npm run dev
-```
-
-### Build Frontend for Production
-```bash
-cd Client/Frontend
-npm run build
-```
+The server will automatically restart on file changes using nodemon.
 
 ## Notes
 
